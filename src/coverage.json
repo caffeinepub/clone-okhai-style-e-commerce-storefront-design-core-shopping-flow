@@ -1,0 +1,71 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-13T03:30:10.206Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 3,
+    "implemented": 3,
+    "items": [
+      {
+        "id": "REQ-14",
+        "summary": "Update the storefront’s company/brand identity to use the company name “House of Abhilasha” (from https://houseofabhilasha.in/) everywhere it is currently showing placeholder branding such as “Artisan Collective”, including the header logo alt text and the footer copyright line.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/layout/SiteHeader.tsx",
+          "frontend/src/components/layout/SiteFooter.tsx",
+          "frontend/index.html"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/layout/SiteHeader.tsx",
+          "frontend/src/components/layout/SiteFooter.tsx",
+          "frontend/index.html"
+        ]
+      },
+      {
+        "id": "REQ-15",
+        "summary": "Replace generic placeholder “About/Story” and footer “About Us” text with original English copy that reflects House of Abhilasha’s brand positioning (based on the provided website), without copying any sentences verbatim from https://houseofabhilasha.in/.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/components/layout/SiteFooter.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/components/layout/SiteFooter.tsx"
+        ]
+      },
+      {
+        "id": "REQ-16",
+        "summary": "Update the site header logo asset to a new static generated wordmark that reads “House of Abhilasha”, and render it from frontend/public/assets/generated (do not serve images via the backend).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/public/assets/generated/house-of-abhilasha-wordmark.dim_512x256.png",
+          "frontend/src/components/layout/SiteHeader.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/public/assets/generated/house-of-abhilasha-wordmark.dim_512x256.png",
+          "frontend/src/components/layout/SiteHeader.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/index.html",
+    "frontend/public/assets/generated/house-of-abhilasha-wordmark.dim_512x256.png",
+    "frontend/src/components/layout/SiteFooter.tsx",
+    "frontend/src/components/layout/SiteHeader.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-13T03:30:10.203Z",
+  "summary": "The diff updates the header logo src and alt text to “House of Abhilasha” and updates some homepage/footer copy, but it does not show the required new static wordmark asset being added, and it does not provide enough evidence that all “Artisan Collective” occurrences are removed or that the Home “Our Story” section was updated.",
+  "missing_requirements": [
+    {
+      "id": "REQ-16",
+      "requirement": "Add and use a new static generated header wordmark image that reads “House of Abhilasha” from frontend/public/assets/generated (not served via backend), replacing /assets/generated/okhai-inspired-wordmark.dim_512x256.png.",
+      "reason": "SiteHeader now references /assets/generated/house-of-abhilasha-wordmark.dim_512x256.png, but the diff shows no added files, so there is no evidence the required new image asset exists under frontend/public/assets/generated. The acceptance criteria explicitly require the new generated wordmark file to be present as a static public asset.",
+      "evidence": [
+        "frontend/src/components/layout/SiteHeader.tsx",
+        "File diff summary: “Added: 0”"
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "requirement": "Update the Home page “Our Story” section text to original English copy reflecting House of Abhilasha (no “Artisan Collective”, no verbatim copying).",
+      "reason": "HomePage.tsx is truncated and the shown portion contains hero/categories/featured sections but does not include (or show updated text for) an “Our Story” section, so the change cannot be verified from the provided diff summary.",
+      "evidence": [
+        "frontend/src/pages/HomePage.tsx (truncated)"
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "requirement": "Ensure no other visible UI location displays “Artisan Collective” as the brand/company name (including footer copyright line and header logo alt text).",
+      "reason": "The header logo alt text is updated, but the footer copyright line is truncated and there is no repo-wide evidence in the diff summary demonstrating that all remaining “Artisan Collective” occurrences were removed across the UI.",
+      "evidence": [
+        "frontend/src/components/layout/SiteHeader.tsx",
+        "frontend/src/components/layout/SiteFooter.tsx (truncated)"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Updated site meta tags/title/description in index.html for House of Abhilasha.",
+      "reason": "Not requested by REQ-14/15/16; the BuildRequest focuses on branding text replacements in UI components and updating the header logo asset.",
+      "evidence": [
+        "frontend/index.html"
+      ]
+    },
+    {
+      "description": "Changes related to catalog initialization and broader app behavior (e.g., “no longer calling backend initCatalog on startup”).",
+      "reason": "Explicitly outside the scope/non-goals (do not change product catalog ingestion behavior unless requested).",
+      "evidence": [
+        "frontend-file-summaries.txt (App.tsx summary)"
+      ]
+    },
+    {
+      "description": "Additional error handling/retry/config guidance changes on product listing and other pages.",
+      "reason": "Not requested by REQ-14/15/16 (branding/wordmark/copy only).",
+      "evidence": [
+        "frontend-file-summaries.txt (ProductListPage.tsx / ProductDetailPage.tsx summaries)"
+      ]
+    }
+  ],
+  "confidence": 0.62,
+  "changed_files": [
+    "frontend-file-summaries.txt",
+    "frontend/index.html",
+    "frontend/src/components/layout/SiteFooter.tsx",
+    "frontend/src/components/layout/SiteHeader.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "project_state.json"
+  ]
+}

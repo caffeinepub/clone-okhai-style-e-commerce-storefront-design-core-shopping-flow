@@ -1,0 +1,167 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 9,
+  "summary": "Build an Okhai-style e-commerce storefront website, but populate company/brand details and other site content based on https://houseofabhilasha.in/ (per user request).",
+  "architectural_notes": [
+    "Add Google Sheets (published/CSV or API) as an external catalog data source; storefront product listing should be constrained to rows in the sheet.",
+    "New requirement: site/company branding and content should be sourced from https://houseofabhilasha.in/ (company name and other details)."
+  ],
+  "known_issues": [
+    "Storefront shows error: \"failed to load products from google sheet\" (Google Sheet catalog fetch failing)."
+  ],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Minimal elegant wordmark reading “House of Abhilasha”, handcrafted textile-inspired styling (house-of-abhilasha-wordmark.dim_512x256.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-responsive-e-commerce-storefront-ui-that-closely-matches-the-look-and-feel-and-information-architecture-of-https-okhai-org-homepage-navigation-product-grids-product-detail-pages-while-using-original-placeholder-content-no-scraping-copying-of-okhai-text-images-all-user-facing-text-must-be-in-english",
+      "title": "Create a responsive e-commerce storefront UI that closely matches the look-and-feel and information architecture of https://okhai.org/ (homepage, navigation, product grids, product detail pages), while using original placeholder content (no scraping/copying of Okhai text/images). All user-facing text must be in English.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-core-shopping-flow-in-the-frontend-cart-drawer-page-add-remove-update-quantity-price-totals-and-a-simple-checkout-form-shipping-contact-fields-that-ends-with-an-order-confirmation-screen",
+      "title": "Implement core shopping flow in the frontend: cart drawer/page, add/remove/update quantity, price totals, and a simple checkout form (shipping/contact fields) that ends with an order confirmation screen.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-wire-the-frontend-to-the-backend-using-react-query-for-catalog-fetching-and-order-creation-include-loading-and-error-states-for-all-catalog-pages-and-checkout-submission",
+      "title": "Wire the frontend to the backend using React Query for catalog fetching and order creation; include loading and error states for all catalog pages and checkout submission.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-coherent-visual-theme-inspired-by-artisanal-handcrafted-textiles-warm-neutrals-off-white-backgrounds-earthy-accents-avoid-blue-purple-elegant-serif-for-headings-clean-sans-for-body-generous-whitespace-and-subtle-borders-enforce-this-consistently-across-all-pages",
+      "title": "Apply a coherent visual theme inspired by artisanal/handcrafted textiles: warm neutrals, off-white backgrounds, earthy accents (avoid blue/purple), elegant serif for headings + clean sans for body, generous whitespace, and subtle borders. Enforce this consistently across all pages.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-static-generated-image-assets-to-support-the-clone-style-storefront-logo-wordmark-hero-banner-and-a-small-set-of-category-collection-tiles-and-render-them-from-frontend-public-assets-generated-do-not-serve-images-via-the-backend",
+      "title": "Add static generated image assets to support the clone-style storefront (logo/wordmark, hero banner, and a small set of category/collection tiles) and render them from frontend/public/assets/generated (do not serve images via the backend).",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-the-storefront-catalog-data-source-so-product-listing-product-detail-and-category-filtering-are-driven-by-a-configurable-google-sheet-export-url-and-ensure-the-ui-only-shows-products-from-that-sheet-no-seeded-sample-products",
+      "title": "Replace the storefront catalog data source so product listing, product detail, and category filtering are driven by a configurable Google Sheet export URL, and ensure the UI only shows products from that sheet (no seeded/sample products).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-define-and-enforce-a-google-sheet-row-schema-for-products-and-implement-parsing-validation-when-fetching-the-sheet-including-required-fields-and-data-type-conversions",
+      "title": "Define and enforce a Google Sheet row schema for products and implement parsing/validation when fetching the sheet (including required fields and data type conversions).",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-stop-automatically-seeding-the-backend-catalog-on-app-startup-so-the-backend-does-not-introduce-products-that-are-not-in-the-google-sheet",
+      "title": "Stop automatically seeding the backend catalog on app startup so the backend does not introduce products that are not in the Google Sheet.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-make-the-google-sheet-csv-url-configurable-via-a-frontend-environment-variable-and-remove-reliance-on-the-placeholder-url-currently-hard-coded-in-frontend-src-config-googlesheetcatalog-ts",
+      "title": "Make the Google Sheet CSV URL configurable via a frontend environment variable, and remove reliance on the placeholder URL currently hard-coded in frontend/src/config/googleSheetCatalog.ts.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-improve-google-sheet-fetch-reliability-in-frontend-src-lib-googlesheetcatalog-ts-by-implementing-request-timeout-handling-using-abortcontroller-and-the-existing-timeout-value-from-fetch-config",
+      "title": "Improve Google Sheet fetch reliability in frontend/src/lib/googleSheetCatalog.ts by implementing request timeout handling using AbortController and the existing timeout value from FETCH_CONFIG.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-improve-the-user-facing-error-state-copy-on-catalog-pages-to-help-users-fix-google-sheet-configuration-issues-including-showing-the-configured-url-and-short-steps-for-publishing-a-sheet-as-csv",
+      "title": "Improve the user-facing error state copy on catalog pages to help users fix Google Sheet configuration issues, including showing the configured URL and short steps for publishing a sheet as CSV.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-make-csv-parsing-more-robust-to-common-google-sheets-csv-formatting-by-supporting-windows-line-endings-crlf-and-trimming-trailing-carriage-returns-from-header-value-fields-in-frontend-src-lib-googlesheetcatalog-ts",
+      "title": "Make CSV parsing more robust to common Google Sheets CSV formatting by supporting Windows line endings (CRLF) and trimming trailing carriage returns from header/value fields in frontend/src/lib/googleSheetCatalog.ts.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-storefront-s-company-brand-identity-to-use-the-company-name-house-of-abhilasha-from-https-houseofabhilasha-in-everywhere-it-is-currently-showing-placeholder-branding-such-as-artisan-collective-including-the-header-logo-alt-text-and-the-footer-copyright-line",
+      "title": "Update the storefront’s company/brand identity to use the company name “House of Abhilasha” (from https://houseofabhilasha.in/) everywhere it is currently showing placeholder branding such as “Artisan Collective”, including the header logo alt text and the footer copyright line.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-generic-placeholder-about-story-and-footer-about-us-text-with-original-english-copy-that-reflects-house-of-abhilasha-s-brand-positioning-based-on-the-provided-website-without-copying-any-sentences-verbatim-from-https-houseofabhilasha-in",
+      "title": "Replace generic placeholder “About/Story” and footer “About Us” text with original English copy that reflects House of Abhilasha’s brand positioning (based on the provided website), without copying any sentences verbatim from https://houseofabhilasha.in/.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-site-header-logo-asset-to-a-new-static-generated-wordmark-that-reads-house-of-abhilasha-and-render-it-from-frontend-public-assets-generated-do-not-serve-images-via-the-backend",
+      "title": "Update the site header logo asset to a new static generated wordmark that reads “House of Abhilasha”, and render it from frontend/public/assets/generated (do not serve images via the backend).",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Clone/copy the https://okhai.org website (overall design and e-commerce storefront experience).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Add a Motoko backend to serve product catalog data and accept order submissions. Include endpoints/methods to: list products, get product by id, list collections/categories (if used), and create an order. Seed the backend with sample catalog data suitable for demonstrating the storefront.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Use a specified Google Sheet as the product catalog source: fetch products from the sheet and only display those products in the storefront.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Pull/copy company details (company name and other site content) from https://houseofabhilasha.in/ and use them in the storefront.",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Clone Okhai-style e-commerce storefront (design + core shopping flow)",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

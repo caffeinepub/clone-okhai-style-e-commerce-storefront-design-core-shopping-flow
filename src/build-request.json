@@ -1,0 +1,78 @@
+{
+  "kind": "build_request",
+  "title": "Update storefront branding and company details to House of Abhilasha (English, non-copied content)",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-14",
+      "text": "Update the storefront’s company/brand identity to use the company name “House of Abhilasha” (from https://houseofabhilasha.in/) everywhere it is currently showing placeholder branding such as “Artisan Collective”, including the header logo alt text and the footer copyright line.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Now get the company deatils and all the other content from this website https://houseofabhilasha.in/. Copy the company name and other deatils"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Header logo image alt text no longer says “Artisan Collective” and instead reflects “House of Abhilasha”.",
+        "Footer copyright line no longer says “Artisan Collective” and instead says “House of Abhilasha”.",
+        "No other visible location in the UI displays “Artisan Collective” as the brand/company name."
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "text": "Replace generic placeholder “About/Story” and footer “About Us” text with original English copy that reflects House of Abhilasha’s brand positioning (based on the provided website), without copying any sentences verbatim from https://houseofabhilasha.in/.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Copy the company name and other deatils"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Home page “Our Story” section text is updated to new original English copy and does not reference “Artisan Collective”.",
+        "Footer “About Us” paragraph is updated to new original English copy and does not reference “Artisan Collective”.",
+        "No text is copied verbatim from https://houseofabhilasha.in/ (paraphrase only)."
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "text": "Update the site header logo asset to a new static generated wordmark that reads “House of Abhilasha”, and render it from frontend/public/assets/generated (do not serve images via the backend).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Copy the company name and other deatils"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The header no longer uses /assets/generated/okhai-inspired-wordmark.dim_512x256.png and instead uses a new generated wordmark image that reads “House of Abhilasha”.",
+        "The new wordmark is loaded as a static frontend public asset under frontend/public/assets/generated.",
+        "The header layout remains responsive (mobile + desktop) with the updated wordmark."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not scrape or automatically ingest website content from https://houseofabhilasha.in/ at runtime.",
+    "Do not copy text verbatim from https://houseofabhilasha.in/; write original English copy based on the brand details instead.",
+    "All user-facing text must be in English.",
+    "Do not modify any frontend files under the immutable paths listed in SYSTEM_CONTEXT."
+  ],
+  "nonGoals": [
+    "Cloning the full set of pages, policies, or exact wording from https://houseofabhilasha.in/.",
+    "Copying any images, product photos, or other media assets from https://houseofabhilasha.in/.",
+    "Changing product catalog ingestion (Google Sheet) behavior or fixing Google Sheet fetch errors unless explicitly requested."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Minimal elegant wordmark reading “House of Abhilasha”, handcrafted textile-inspired styling (house-of-abhilasha-wordmark.dim_512x256.png)"
+    ],
+    "edits": []
+  }
+}

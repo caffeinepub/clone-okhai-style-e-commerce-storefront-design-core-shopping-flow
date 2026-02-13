@@ -1,2 +1,3 @@
-# clone-okhai-style-e-commerce-storefront-design-core-shopping-flow
-Exported from Caffeine project: Clone Okhai-style e-commerce storefront (design + core shopping flow)
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

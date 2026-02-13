@@ -1,0 +1,62 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-update-the-storefront-s-company-brand-identity-to-use-the-company-name-house-of-abhilasha-from-https-houseofabhilasha-in-everywhere-it-is-currently-showing-placeholder-branding-such-as-artisan-collective-including-the-header-logo-alt-text-and-the-footer-copyright-line",
+      "featureTitle": "Update the storefront’s company/brand identity to use the company name “House of Abhilasha” (from https://houseofabhilasha.in/) everywhere it is currently showing placeholder branding such as “Artisan Collective”, including the header logo alt text and the footer copyright line.",
+      "files": [
+        "frontend/index.html",
+        "frontend/src/components/layout/SiteFooter.tsx",
+        "frontend/src/components/layout/SiteHeader.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-replace-generic-placeholder-about-story-and-footer-about-us-text-with-original-english-copy-that-reflects-house-of-abhilasha-s-brand-positioning-based-on-the-provided-website-without-copying-any-sentences-verbatim-from-https-houseofabhilasha-in",
+      "featureTitle": "Replace generic placeholder “About/Story” and footer “About Us” text with original English copy that reflects House of Abhilasha’s brand positioning (based on the provided website), without copying any sentences verbatim from https://houseofabhilasha.in/.",
+      "files": [
+        "frontend/src/components/layout/SiteFooter.tsx",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-15"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-the-site-header-logo-asset-to-a-new-static-generated-wordmark-that-reads-house-of-abhilasha-and-render-it-from-frontend-public-assets-generated-do-not-serve-images-via-the-backend",
+      "featureTitle": "Update the site header logo asset to a new static generated wordmark that reads “House of Abhilasha”, and render it from frontend/public/assets/generated (do not serve images via the backend).",
+      "files": [
+        "frontend/src/components/layout/SiteHeader.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-16"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

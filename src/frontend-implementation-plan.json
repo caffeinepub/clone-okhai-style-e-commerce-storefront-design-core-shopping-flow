@@ -1,0 +1,75 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Rebrand storefront UI copy and header wordmark to House of Abhilasha",
+  "requirements": [
+    {
+      "id": "REQ-14",
+      "summary": "Replace all placeholder brand/company name instances with “House of Abhilasha” (header logo alt text, footer copyright, and any other visible occurrences).",
+      "acceptanceCriteria": [
+        "Header logo image alt text no longer says “Artisan Collective” and instead reflects “House of Abhilasha”.",
+        "Footer copyright line no longer says “Artisan Collective” and instead says “House of Abhilasha”.",
+        "No other visible location in the UI displays “Artisan Collective” as the brand/company name."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/layout/SiteHeader.tsx",
+          "operation": "modify",
+          "description": "Update the header logo image alt text to “House of Abhilasha” and ensure no remaining visible placeholder brand name remains in the header."
+        },
+        {
+          "path": "frontend/src/components/layout/SiteFooter.tsx",
+          "operation": "modify",
+          "description": "Replace “Artisan Collective” with “House of Abhilasha” in the footer copyright line and update any internal identifiers that still reference the old placeholder brand."
+        },
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Update the document title (and any meta description copy if it includes placeholder branding) to reflect “House of Abhilasha” and remove “Artisan Collective” from user-visible metadata."
+        }
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "summary": "Rewrite the Home page “Our Story” section and footer “About Us” paragraph with original English copy aligned to House of Abhilasha, without copying sentences verbatim from the provided website.",
+      "acceptanceCriteria": [
+        "Home page “Our Story” section text is updated to new original English copy and does not reference “Artisan Collective”.",
+        "Footer “About Us” paragraph is updated to new original English copy and does not reference “Artisan Collective”.",
+        "No text is copied verbatim from https://houseofabhilasha.in/ (paraphrase only)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Replace the “Our Story” section paragraphs with new original English copy describing House of Abhilasha’s positioning (paraphrased and not verbatim from the referenced site), and remove any lingering placeholder-brand phrasing."
+        },
+        {
+          "path": "frontend/src/components/layout/SiteFooter.tsx",
+          "operation": "modify",
+          "description": "Replace the footer “About Us” paragraph with new original English copy aligned to House of Abhilasha (paraphrased, not copied verbatim from the referenced site)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "summary": "Swap the header logo to a new generated “House of Abhilasha” wordmark served as a static public asset and keep the header responsive.",
+      "acceptanceCriteria": [
+        "The header no longer uses /assets/generated/okhai-inspired-wordmark.dim_512x256.png and instead uses a new generated wordmark image that reads “House of Abhilasha”.",
+        "The new wordmark is loaded as a static frontend public asset under frontend/public/assets/generated.",
+        "The header layout remains responsive (mobile + desktop) with the updated wordmark."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/house-of-abhilasha-wordmark.dim_512x256.png",
+          "operation": "create",
+          "description": "Add the generated static wordmark asset: frontend/public/assets/generated/house-of-abhilasha-wordmark.dim_512x256.png."
+        },
+        {
+          "path": "frontend/src/components/layout/SiteHeader.tsx",
+          "operation": "modify",
+          "description": "Update the header logo <img> to load the new static asset from frontend/public/assets/generated/house-of-abhilasha-wordmark.dim_512x256.png (replacing the old okhai-inspired wordmark), and confirm sizing/classes still produce a responsive header on mobile and desktop."
+        }
+      ]
+    }
+  ]
+}
